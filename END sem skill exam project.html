@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Search Filter</title>
+    <style>
+        body { font-family: Arial; }
+        .student-box { padding: 8px; margin: 5px 0; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+
+<h2>Student List</h2>
+
+<!-- Search Input -->
+<input type="text" id="searchBox" placeholder="Search by name or roll number" 
+       onkeyup="filterStudents()" style="width: 300px; padding: 8px;">
+
+<br><br>
+
+<!-- Student List Container -->
+<div id="studentList"></div>
+
+<script>
+const students = [
+    { name: "Ravi", roll: "10" },
+    { name: "Ramu  ", roll: "12" },
+    { name: "Ravi", roll: "13" },
+    { name: "Kavya", roll: "14" }
+];
+
+window.onload = () => displayStudents(students);
+
+function displayStudents(list) {
+    const container = document.getElementById("studentList");
+    container.innerHTML = ""; 
+
+    list.forEach(s => {
+        container.innerHTML += `
+            <div class="student-box">
+                <strong>Name:</strong> ${s.name} <br>
+                <strong>Roll:</strong> ${s.roll}
+            </div>
+        `;
+    });
+
+    if (list.length === 0) {
+        container.innerHTML = "<p>No matching students found.</p>";
+    }
+}
+
+function filterStudents() {
+    const text = document.getElementById("searchBox").value.toLowerCase();
+
+    const filtered = students.filter(s =>
+        s.name.toLowerCase().includes(text) ||
+        s.roll.includes(text)
+    );
+
+    displayStudents(filtered);
+}
+</script>
+
+</body>
+</html>
